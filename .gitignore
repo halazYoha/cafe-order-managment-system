@@ -1,0 +1,45 @@
+# ==========================================
+# Maven build output
+# ==========================================
+target/
+*.class
+*.jar
+*.war
+
+# ==========================================
+# IDE files
+# ==========================================
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# ==========================================
+# OS files
+# ==========================================
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# Application secrets — never commit these
+# ==========================================
+application.properties
+
+# ==========================================
+# Flutter / Dart
+# ==========================================
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/build/
+frontend/*.g.dart
+frontend/pubspec.lock
+
+# ==========================================
+# LibreOffice lock files and documents
+# ==========================================
+frontend/.~lock.*
+frontend/*.odt
+frontend/*.ods
+frontend/*.odp
