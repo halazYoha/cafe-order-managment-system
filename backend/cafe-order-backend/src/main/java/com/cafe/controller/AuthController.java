@@ -4,6 +4,7 @@ import com.cafe.dto.LoginRequest;
 import com.cafe.dto.LoginResponse;
 import com.cafe.dto.RegisterRequest;
 import com.cafe.dto.RegisterResponse;
+import com.cafe.dto.UserResponse;
 import com.cafe.model.Role;
 import com.cafe.model.User;
 import com.cafe.repository.UserRepository;
@@ -74,6 +75,29 @@ public class AuthController {
 
         } catch (SQLException e) {
             return serverError("Login failed: " + e.getMessage());
+        }
+    }
+
+    // -------------------------------------------------------
+    // GET /api/auth/me
+    // Returns the current authenticated user's profile
+    // All roles — token required
+    // -------------------------------------------------------
+    @GET
+    @Path("/me")
+    public Response me(@Context ContainerRequestContext ctx) {
+
+        long callerId = (long) ctx.getProperty("userId");
+
+        try {
+            Optional<User> found = userRepository.findById(callerId);
+            if (found.isEmpty()) {
+                return unauthorized("User account no longer exists");
+            }
+            return Response.ok(UserResponse.from(found.get())).build();
+
+        } catch (SQLException e) {
+            return serverError("Failed to retrieve profile: " + e.getMessage());
         }
     }
 
