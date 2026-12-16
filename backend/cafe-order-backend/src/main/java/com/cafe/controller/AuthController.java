@@ -121,18 +121,18 @@ public class AuthController {
 
             String hash = BCrypt.hashpw(request.getPassword(), BCrypt.gensalt());
 
-            long newId = userRepository.save(
+            com.cafe.model.User saved = userRepository.save(
                     request.getFullName().trim(),
                     request.getUsername().trim(),
                     hash,
                     role);
 
             RegisterResponse body = new RegisterResponse(
-                    newId,
-                    request.getFullName().trim(),
-                    request.getUsername().trim(),
-                    role,
-                    true);
+                    saved.getId(),
+                    saved.getFullName(),
+                    saved.getUsername(),
+                    saved.getRole(),
+                    saved.isActive());
 
             return Response.status(Response.Status.CREATED).entity(body).build();
 
