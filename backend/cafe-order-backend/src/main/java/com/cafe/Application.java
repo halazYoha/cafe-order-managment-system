@@ -11,7 +11,7 @@ import java.net.URI;
 
 public class Application {
 
-    private static final String BASE_URI = "http://localhost:8080/api/";
+    private static final String BASE_URI = "http://0.0.0.0:8080/api/";
 
     public static void main(String[] args) {
 
